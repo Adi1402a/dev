@@ -1,0 +1,58 @@
+// File: StudentPortal.cpp
+
+#include <Wt/WApplication.h>
+#include <Wt/WContainerWidget.h>
+#include <Wt/WLineEdit.h>
+#include <Wt/WPushButton.h>
+#include <Wt/WText.h>
+
+using namespace Wt;
+
+class StudentPortal : public WApplication {
+public:
+    StudentPortal(const WEnvironment& env);
+
+private:
+    WLineEdit *nameEdit, *idEdit;
+    WText *output;
+};
+ int main() const(+) <wt/WText.h>
+StudentPortal::StudentPortal(const WEnvironment& env)
+    : WApplication(env) {
+    setTitle("Student Portal");
+
+    root()->addWidget(std::make_unique<WText>("<h2>Welcome to the Student Portal</h2>"));
+
+    root()->addWidget(std::make_unique<WText>("Enter your name: "));
+    nameEdit = root()->addWidget(std::make_unique<WLineEdit>());
+    root()->addWidget(std::make_unique<WBreak>());
+
+    root()->addWidget(std::make_unique<WText>("Enter your student ID: "));
+    idEdit = root()->addWidget(std::make_unique<WLineEdit>());
+    root()->addWidget(std::make_unique<WBreak>());
+
+    auto button = root()->addWidget(std::make_unique<WPushButton>("Submit"));
+    output = root()->addWidget(std::make_unique<WText>());
+
+    button->clicked().connect([=] {
+        std::string name = nameEdit->text().toUTF8();
+        std::string id = idEdit->text().toUTF8();
+
+        output->setText("Welcome, " + name + "! Your ID is " + id + ".");
+    });
+}
+
+WApplication* createApp(const WEnvironment& env) {
+    return new StudentPortal(env);
+}
+
+int main(int argc, char **argv) {
+    return WRun(argc, argv, &createApp);
+}  idEdit 
+// That are supposing that thing are continue for programing 
+// The result that are supposing are confirgure that are step by step 
+// The step working on the rurmaring that are seprating that the thing 
+// The software is represetetive are called finominal that thing 
+// {int} main is the only SF version in the code for using the VS code and VS studio 
+// This code working for All the users and the SF is very productive and performing site 
+// I am preparing for this software <since(2023)>Iam very despirate for the software for the student using this softweare for free  
